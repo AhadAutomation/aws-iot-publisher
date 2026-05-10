@@ -1,0 +1,26 @@
+[
+    {
+        "id": "98fd54fc2e8f1da5",
+        "type": "http request",
+        "z": "c1e08c15a245f258",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://localhost:3001/publish",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 630,
+        "y": 80,
+        "wires": [
+            [
+                "1617bc32448fa755"
+            ]
+        ]
+    }
+]

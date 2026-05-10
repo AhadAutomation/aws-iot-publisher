@@ -1,0 +1,280 @@
+[
+    {
+        "id": "c1e08c15a245f258",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "7209c75b450c8899",
+        "type": "function",
+        "z": "c1e08c15a245f258",
+        "name": "build_temperature_payload",
+        "func": "const ts = Math.floor(Date.now() / 1000);\n\nmsg.payload = {\n  deviceId: \"pi01\",\n  sensorType: \"temperature\",\n  value: Number((20 + Math.random() * 20).toFixed(2)), // 20-40\n  ts,\n  latitude: 53.3498,\n  longitude: -6.2603\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 80,
+        "wires": [
+            [
+                "98fd54fc2e8f1da5"
+            ]
+        ]
+    },
+    {
+        "id": "dadb330df76847e7",
+        "type": "inject",
+        "z": "c1e08c15a245f258",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 80,
+        "wires": [
+            [
+                "7209c75b450c8899"
+            ]
+        ]
+    },
+    {
+        "id": "1617bc32448fa755",
+        "type": "debug",
+        "z": "c1e08c15a245f258",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "98fd54fc2e8f1da5",
+        "type": "http request",
+        "z": "c1e08c15a245f258",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://localhost:3001/publish",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 630,
+        "y": 80,
+        "wires": [
+            [
+                "1617bc32448fa755"
+            ]
+        ]
+    },
+    {
+        "id": "22c714181400a9c6",
+        "type": "function",
+        "z": "c1e08c15a245f258",
+        "name": "build_humidity_payload",
+        "func": "const ts = Math.floor(Date.now() / 1000);\n\nmsg.payload = {\n  deviceId: \"pi01\",\n  sensorType: \"humidity\",\n  value: Number((50 + Math.random() * 40).toFixed(2)), // 50-90\n  ts,\n  latitude: 53.3498,\n  longitude: -6.2603\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 200,
+        "wires": [
+            [
+                "fd66864acf269e0a"
+            ]
+        ]
+    },
+    {
+        "id": "1f16c49039db7916",
+        "type": "inject",
+        "z": "c1e08c15a245f258",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 200,
+        "wires": [
+            [
+                "22c714181400a9c6"
+            ]
+        ]
+    },
+    {
+        "id": "46977d667d4fb515",
+        "type": "debug",
+        "z": "c1e08c15a245f258",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "fd66864acf269e0a",
+        "type": "http request",
+        "z": "c1e08c15a245f258",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://localhost:3001/publish",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 630,
+        "y": 200,
+        "wires": [
+            [
+                "46977d667d4fb515"
+            ]
+        ]
+    },
+    {
+        "id": "09ea3eae7d625a9f",
+        "type": "function",
+        "z": "c1e08c15a245f258",
+        "name": "build_button_payload",
+        "func": "const ts = Math.floor(Date.now() / 1000);\n\nmsg.payload = {\n  deviceId: \"pi01\",\n  sensorType: \"button\",\n  value: Math.random() > 0.85 ? 1 : 0, // occasional press\n  ts,\n  latitude: 53.3498,\n  longitude: -6.2603\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 340,
+        "wires": [
+            [
+                "309808cfe81328d5"
+            ]
+        ]
+    },
+    {
+        "id": "7b4d99b08c2ab642",
+        "type": "inject",
+        "z": "c1e08c15a245f258",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 340,
+        "wires": [
+            [
+                "09ea3eae7d625a9f"
+            ]
+        ]
+    },
+    {
+        "id": "5e94a76337692f1a",
+        "type": "debug",
+        "z": "c1e08c15a245f258",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "309808cfe81328d5",
+        "type": "http request",
+        "z": "c1e08c15a245f258",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://localhost:3001/publish",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 610,
+        "y": 340,
+        "wires": [
+            [
+                "5e94a76337692f1a"
+            ]
+        ]
+    }
+]
